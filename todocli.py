@@ -48,8 +48,8 @@ def show():
     table.add_column("#", width=6)
     table.add_column("Todo", min_width=20)
     table.add_column("Category", min_width=12, justify="right")
-    table.add_column("Date Added", min_width=12, justify="right")
-    table.add_column("Completed At", min_width=12, justify="right")
+    table.add_column("Date Added", min_width=12, style="blue", justify="right")
+    table.add_column("Completed At", min_width=12, style="yellow", justify="right")
     table.add_column("Done", min_width=6, justify="center")
     
     for task in tasks:
