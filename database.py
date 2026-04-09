@@ -1,7 +1,7 @@
 import sqlite3
 from datetime import date
+from model import Todo
 
-conn = sqlite3.connect('todos.db')
 
 def create_table(conn):
     c = conn.cursor()   
@@ -15,6 +15,31 @@ def create_table(conn):
         )""")
     conn.commit()
     
-create_table(conn)
+def insert_todo(todo: Todo, conn):
+    c = conn.cursor()
+    with conn:
+        c.execute('INSERT INTO todos (task, category, date_added, date_completed, status) VALUES (:task, :category, :date_added, :date_completed, :status)',
+        {
+            'task': todo.task,
+            'category': todo.category,
+            'date_added': todo.date_added,
+            'date_completed': todo.date_completed,
+            'status': todo.status,
+        })
+        
+
+        
+    
+def connect_db():
+    conn = sqlite3.connect('todos.db')
+    create_table(conn)
+    return conn
+    
+    
+
+if __name__ == "__main__":
+    connect_db()
+    
+    
 
     

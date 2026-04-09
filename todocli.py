@@ -1,6 +1,8 @@
 import typer
+from database import connect_db
 
 app = typer.Typer(add_completion=False)
+conn = connect_db()
 
 @app.command(short_help="adds a new task")
 def add(task: str, category: str):
