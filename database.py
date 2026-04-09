@@ -38,6 +38,28 @@ def delete_todo(conn, todo_id):
     c = conn.cursor()
     with conn:
         c.execute('DELETE FROM todos WHERE id = ?', (todo_id,))
+        
+def update_todo(conn, todo_id, task=None, category=None):
+    c = conn.cursor()
+    with conn:
+        if task and category:
+            c.execute('UPDATE todos SET task = ?, category = ? WHERE id = ?',
+                      (task, category, todo_id))
+        elif task:
+            c.execute('UPDATE todos SET task = ? WHERE id = ?',
+                      (task, todo_id))
+        elif category:
+            c.execute('UPDATE todos SET category = ? WHERE id = ?',
+                      (category, todo_id))
+
+def complete_todo(conn, todo_id):
+    c = conn.cursor()
+    with conn:
+        today = date.today().isoformat()
+        c.execute('UPDATE todos SET status = 1, date_completed = ? WHERE id = ?', (today, todo_id))
+    
+            
+        
     
         
     
