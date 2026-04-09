@@ -6,7 +6,7 @@ This is a simple command-line To-Do application built with Python.
 
 It allows you to manage your daily tasks directly from the terminal using clean and interactive commands. Tasks are stored locally using a SQLite database, so your data persists between runs.
 
-![App Screenshot](images/screenshot.png)
+![App Screenshot](images/show.png)
 
 ---
 
@@ -59,10 +59,14 @@ This script will:
 
 ### You can run the app in two ways:
 
+![App Screenshot](images/python_help.png)
+
 ```bash
 python3 todocli.py --help
 ```
-or
+### or
+
+![App Screenshot](images/help.png)
 
 ```bash
 ./todocli.py --help
@@ -70,11 +74,16 @@ or
 
 ### ➕ Add a task
 
+![App Screenshot](images/add.png)
+
 ```bash
 ./todocli.py add "Study Python" "Programming"
 ```
 
+
 ### 📋 Show all tasks
+
+![App Screenshot](images/show.png)
 
 ```bash
 ./todocli.py show
@@ -82,11 +91,15 @@ or
 
 ### ❌ Delete a task
 
+![App Screenshot](images/delete.png)
+
 ```bash
 ./todocli.py delete 1
 ```
 
 ### ✏️ Update a task
+
+![App Screenshot](images/update.png)
 
 ```bash
 ./todocli.py update 1 --task "New Task" --category "New Category"
@@ -94,6 +107,8 @@ or
 ***Note: You can update only one field if needed.***
 
 ✅ Mark a task as completed
+
+![App Screenshot](images/complete.png)
 
 ```bash
 ./todocli.py complete 1
