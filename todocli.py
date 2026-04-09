@@ -1,7 +1,7 @@
 import typer
 from rich.console import Console
 from rich.table import Table
-from database import connect_db, insert_todo, get_all_todos
+from database import connect_db, insert_todo, get_all_todos, delete_todo
 from model import Todo
 
 app = typer.Typer(add_completion=False)
@@ -17,8 +17,11 @@ def add(task: str, category: str):
     
     
 @app.command(short_help="deletes a task")
-def delete(id: int):
-    typer.echo(f"deleting {id}")
+def delete(todo_id: int):
+    typer.echo(f"deleting todo: {id}")
+    delete_todo(conn, todo_id)
+    show()
+    
     
 @app.command(short_help="updates a task")
 def update(id: int):

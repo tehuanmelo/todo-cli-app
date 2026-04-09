@@ -34,6 +34,11 @@ def get_all_todos(conn):
         results = c.fetchall()
         return [Todo(*todo) for todo in results] if results else []
     
+def delete_todo(conn, todo_id):
+    c = conn.cursor()
+    with conn:
+        c.execute('DELETE FROM todos WHERE id = ?', (todo_id,))
+    
         
     
 def connect_db():
