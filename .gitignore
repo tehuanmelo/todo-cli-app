@@ -1,2 +1,4 @@
 venv
 .DStore
+__pycache__
+todos.db

@@ -21,6 +21,9 @@ def complete(id: int):
 @app.command(short_help="list all the tasks")
 def show():
     typer.echo(f"Show all the tasks")
+    
+def main():
+    app()
 
 if __name__ == "__main__":
     app()
