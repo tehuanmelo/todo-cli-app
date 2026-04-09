@@ -27,7 +27,13 @@ def insert_todo(todo: Todo, conn):
             'status': todo.status,
         })
         
-
+def get_all_todos(conn):
+    c = conn.cursor()
+    with conn:
+        c.execute('SELECT * FROM todos')
+        results = c.fetchall()
+        return [Todo(*todo) for todo in results] if results else []
+    
         
     
 def connect_db():

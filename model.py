@@ -8,6 +8,6 @@ class Todo:
         self.category = category
         self.date_added = date_added if date_added else date.today().isoformat()
         self.date_completed = date_completed if date_completed else None
-        self.status = status if status else 1 # 1 = pending 2 = completed
-        self.id = id
+        self.status = status if status else 2 # 1 = pending 2 = completed
+        self.id = id if id else None
         
